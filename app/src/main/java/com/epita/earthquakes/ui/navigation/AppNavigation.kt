@@ -1,6 +1,9 @@
 package com.epita.earthquakes.ui.navigation
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -16,7 +19,11 @@ fun AppNavigation() {
     val navController = rememberNavController()
     val viewModel: EarthquakeViewModel = viewModel()
 
-    NavHost(navController = navController, startDestination = "home") {
+    NavHost(
+        navController = navController,
+        startDestination = "home",
+        modifier = Modifier.fillMaxSize().statusBarsPadding()
+    ) {
         composable("home") {
             HomeScreen(onStartClick = { navController.navigate("search") })
         }
